@@ -1,0 +1,834 @@
+:root {
+  --bg-night: #121826;
+  --bg-panel: #241e38;
+  --bg-panel-alt: #1a2634;
+  --cream: #f4e7d3;
+  --gold: #ffcc00;
+  --gold-dark: #b88a00;
+  --xmas-red: #e63946;
+  --xmas-red-dark: #9e1f2a;
+  --xmas-green: #2a9d8f;
+  --xmas-green-dark: #1b6b61;
+  --pixel-shadow: #0b0812;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f2d47 0%, var(--bg-night) 70%);
+  color: var(--cream);
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  overflow-x: hidden;
+  padding-bottom: 40px;
+}
+
+/* ========== AMBIENTACIÓN NAVIDEÑA ========== */
+#snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh);
+  }
+}
+
+.lights-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 10px 14px;
+  border-bottom: 4px solid #0e241b;
+  background: rgba(14, 36, 27, 0.75);
+}
+
+.lights-bar span {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  box-shadow: 0 0 10px currentColor;
+  animation: twinkle 1.6s steps(2) infinite;
+}
+
+.lights-bar span:nth-child(3n + 1) { color: #ff4d6d; background: #ff4d6d; animation-delay: 0s; }
+.lights-bar span:nth-child(3n + 2) { color: #ffcc00; background: #ffcc00; animation-delay: 0.5s; }
+.lights-bar span:nth-child(3n)     { color: #52b788; background: #52b788; animation-delay: 1s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ========== COMPONENTES PIXEL ART ========== */
+.pixel-box {
+  background-color: var(--bg-panel);
+  border: 4px solid var(--cream);
+  box-shadow: 0 6px 0 var(--pixel-shadow);
+  padding: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  padding: 12px 18px;
+  border: 4px solid var(--pixel-shadow);
+  background-color: var(--cream);
+  color: var(--pixel-shadow);
+  box-shadow: 0 4px 0 #8d8273;
+  cursor: pointer;
+  transition: transform 0.05s;
+}
+
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  box-shadow: 0 4px 0 var(--gold-dark);
+}
+
+.btn-xmas {
+  background-color: var(--xmas-green);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--xmas-green-dark);
+}
+
+.btn-danger {
+  background-color: var(--xmas-red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--xmas-red-dark);
+}
+
+.btn-small {
+  font-size: 10px;
+  padding: 8px 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========== HUD / BARRA DE INVENTARIO ========== */
+#hud-bar {
+  max-width: 960px;
+  margin: 18px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg-panel-alt);
+}
+
+.hud-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.inventory-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.code-slot {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  padding: 8px 12px;
+  background: #100c1a;
+  border: 3px dashed #6c6482;
+  color: #6c6482;
+  min-width: 82px;
+  text-align: center;
+}
+
+.code-slot.unlocked {
+  border: 3px solid var(--gold);
+  color: var(--gold);
+  background: #2b2110;
+  text-shadow: 0 0 6px rgba(255, 204, 0, 0.5);
+}
+
+/* ========== MINIJUEGO 1: PANTALONES (SIMÓN B&W) ========== */
+.pantalones-game {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.simon-status {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--gold);
+  min-height: 18px;
+}
+
+.simon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.simon-pad {
+  height: 100px;
+  border: 4px solid var(--pixel-shadow);
+  box-shadow: 0 5px 0 #0b0812;
+  cursor: pointer;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.06s, filter 0.08s;
+  user-select: none;
+}
+
+.simon-pad:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.simon-pad[data-pad="0"] { background: #f4f4f4; color: #1a1a1a; } /* Blanco */
+.simon-pad[data-pad="1"] { background: #26262e; color: #f4f4f4; } /* Negro */
+.simon-pad[data-pad="2"] { background: #3b4252; color: #88c0d0; } /* Gris oscuro / pizarra */
+.simon-pad[data-pad="3"] { background: #d8dee9; color: #2e3440; } /* Perla */
+
+.simon-pad.lit,
+.simon-pad:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+  background: var(--gold) !important;
+  color: #120e1d !important;
+  filter: brightness(1.15);
+}
+
+.simon-round {
+  font-size: 20px;
+  color: #d6c8b4;
+}
+
+/* ========== MINIJUEGO 2: BABY CAT (LLUVIA DE CROQUETAS) ========== */
+.babycat-game {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.catch-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--gold);
+  background: #1a1428;
+  border: 3px solid var(--cream);
+  padding: 10px 12px;
+}
+
+.catch-arena {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(180deg, #162133 0%, #241e38 80%, #3a2e2a 80%, #2b211e 100%);
+  border: 4px solid var(--cream);
+  box-shadow: 0 5px 0 var(--pixel-shadow);
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.catch-player {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translateX(-50%);
+  background-image: url("assets/sprites/babycat.png");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  top: -36px;
+  font-size: 28px;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.catch-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 9, 20, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  text-align: center;
+  z-index: 3;
+}
+
+.catch-overlay-msg {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--gold);
+  line-height: 1.5;
+}
+
+.catch-controls-hint {
+  font-size: 19px;
+  color: #d6c8b4;
+}
+
+/* ========== MINIJUEGO 3: ALMA (LINTERNA EN LA OSCURIDAD) ========== */
+.alma-game {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.alma-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: #9ef01a;
+  background: #12101a;
+  border: 3px solid var(--cream);
+  padding: 10px 12px;
+}
+
+.alma-arena {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background:
+    radial-gradient(circle at 20% 80%, #2a223d 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      #1b1629 0px,
+      #1b1629 38px,
+      #151120 38px,
+      #151120 40px
+    );
+  border: 4px solid var(--cream);
+  box-shadow: 0 5px 0 var(--pixel-shadow);
+  overflow: hidden;
+  cursor: none;
+  touch-action: none;
+}
+
+.alma-secret {
+  position: absolute;
+  font-size: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  z-index: 2;
+  transition: transform 0.12s, opacity 0.25s;
+}
+
+.alma-secret:hover {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.alma-secret.found {
+  opacity: 0.25;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+.alma-target-cat {
+  width: 72px;
+  height: 72px;
+  background-image: url("assets/sprites/alma.png");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Capa oscura con agujero radial que sigue el cursor */
+.alma-darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  --lx: 50%;
+  --ly: 50%;
+  background: radial-gradient(
+    circle 72px at var(--lx) var(--ly),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(5, 4, 10, 0.96) 72%,
+    rgba(3, 2, 7, 0.99) 100%
+  );
+  transition: opacity 0.5s ease;
+}
+
+.alma-darkness.revealed {
+  opacity: 0;
+}
+
+/* Pequeño brillo en los ojos de Alma por encima de la oscuridad */
+.alma-eyes-glow {
+  position: absolute;
+  width: 24px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.65;
+  animation: ojosAlma 2.8s infinite;
+}
+
+.alma-eyes-glow span {
+  width: 6px;
+  height: 6px;
+  background: #9ef01a;
+  box-shadow: 0 0 8px #9ef01a;
+}
+
+@keyframes ojosAlma {
+  0%, 90%, 100% { opacity: 0.7; }
+  94% { opacity: 0.05; }
+}
+/* ========== MINIJUEGO 4: BALTI (TRIVIA FINAL) ========== */
+.balti-game {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.trivia-progress {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: #ff8fab;
+  background: #1a1428;
+  border: 3px solid var(--cream);
+  padding: 8px 12px;
+  align-self: center;
+}
+
+.trivia-question {
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--cream);
+  background: #1a1428;
+  border: 3px solid #6c6482;
+  padding: 16px;
+}
+
+.trivia-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.trivia-btn {
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  padding: 12px 14px;
+  background: #2d2640;
+  color: var(--cream);
+  border: 3px solid var(--cream);
+  box-shadow: 0 4px 0 var(--pixel-shadow);
+  cursor: pointer;
+  transition: transform 0.05s, background 0.12s;
+}
+
+.trivia-btn:hover:not(:disabled) {
+  background: #3d3456;
+}
+
+.trivia-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.trivia-btn.correct {
+  background: var(--xmas-green);
+  color: #fff;
+  border-color: var(--pixel-shadow);
+}
+
+.trivia-btn.wrong {
+  background: var(--xmas-red);
+  color: #fff;
+  border-color: var(--pixel-shadow);
+}
+
+.trivia-feedback {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  min-height: 16px;
+  color: var(--gold);
+}
+
+/* ========== CONFETI NAVIDEÑO / FINAL ========== */
+.confetti-piece {
+  position: fixed;
+  top: -14px;
+  width: 10px;
+  height: 10px;
+  z-index: 30;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.9;
+  }
+}
+
+/* ========== LAYOUT Y PANTALLAS ========== */
+.game-container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.hero-card {
+  max-width: 660px;
+  margin: 30px auto;
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.xmas-badge {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  background: var(--xmas-red);
+  color: #fff;
+  padding: 6px 12px;
+  border: 3px solid var(--pixel-shadow);
+  margin-bottom: 18px;
+}
+
+.game-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(20px, 4vw, 32px);
+  line-height: 1.4;
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--pixel-shadow);
+  margin-bottom: 18px;
+}
+
+.final-title {
+  font-size: clamp(16px, 3vw, 24px);
+}
+
+.lore-text {
+  font-size: 24px;
+  line-height: 1.3;
+  margin-bottom: 22px;
+  color: var(--cream);
+}
+
+.save-note {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #9ef01a;
+}
+
+/* ========== SPRITES ANIMADOS (2 FRAMES PARPADEO) ========== */
+.gato-sprite,
+.mini-cat {
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: parpadeo 3.5s steps(1) infinite;
+}
+
+.gato-sprite {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto;
+}
+
+.start-cats-preview {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.mini-cat {
+  width: 68px;
+  height: 68px;
+  background-color: #161124;
+  border: 3px solid var(--cream);
+}
+
+/* Rutas de tus 4 sprite sheets */
+.sprite-pantalones, .mini-cat[data-cat="pantalones"] { background-image: url("/assets/sprites/pantalones.png"); }
+.sprite-babycat,    .mini-cat[data-cat="babycat"]    { background-image: url("/assets/sprites/babycat.png"); animation-delay: 0.7s; }
+.sprite-alma,       .mini-cat[data-cat="alma"]       { background-image: url("/assets/sprites/alma.png"); animation-delay: 1.4s; }
+.sprite-balti,      .mini-cat[data-cat="balti"]      { background-image: url("/assets/sprites/balti.png"); animation-delay: 2.1s; }
+
+@keyframes parpadeo {
+  0%, 92% { background-position: 0% 0%; }
+  93%, 100% { background-position: 100% 0%; }
+}
+
+/* ========== SELECTOR DE HABITACIONES ========== */
+.hub-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--pixel-shadow);
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.room-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-card.completed {
+  border-color: var(--gold);
+  background-color: #242f2a;
+}
+
+.room-status {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  padding: 5px 8px;
+  background: #141021;
+  border: 2px solid #595170;
+  color: #b8b0cc;
+  align-self: center;
+}
+
+.room-card.completed .room-status {
+  background: var(--xmas-green);
+  border-color: var(--pixel-shadow);
+  color: #fff;
+}
+
+.cat-sprite-box {
+  background: #151121;
+  border: 3px solid #3f365c;
+  padding: 10px;
+}
+
+.room-card h3 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  color: var(--cream);
+}
+
+.room-desc {
+  font-size: 20px;
+  color: #d6c8b4;
+  flex-grow: 1;
+}
+
+.room-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#final-reward-banner {
+  margin-top: 22px;
+  text-align: center;
+  border-color: var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ========== PANTALLA DE HABITACIÓN ========== */
+.room-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dialogue-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.dialogue-bubble {
+  flex: 1;
+  min-width: 220px;
+  background: #141021;
+  border: 3px solid var(--cream);
+  padding: 14px;
+  font-size: 24px;
+}
+
+.minigame-mount {
+  min-height: 220px;
+  background: #120e1d;
+  border: 3px dashed #5e5478;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.full-code-box {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(14px, 3vw, 20px);
+  background: #100c1a;
+  color: var(--gold);
+  border: 4px solid var(--gold);
+  padding: 18px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  word-break: break-all;
+}
+
+/* ========== MODAL DE FOTO REAL ========== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 14, 0.85);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-content {
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-content h3 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.photo-frame {
+  background: #120e1d;
+  border: 4px solid var(--cream);
+  padding: 8px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-fallback {
+  font-size: 20px;
+  color: #ffb4a2;
+  padding: 16px;
+}
+
+.modal-caption {
+  font-size: 22px;
+}
