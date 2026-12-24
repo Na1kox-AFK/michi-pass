@@ -9,7 +9,7 @@ const GATOS = {
     titulo: "SALA DE PANTALONES",
     fragmento: "BRAW", // <-- Reemplazar por la parte 1 real
     spriteClass: "sprite-pantalones",
-    foto: "https://na1kox-afk.github.io/assets/fotos/pantalones.jpg",
+    foto: "assets/sprites/pantalones.png",
     fraseFoto: "El más elegante de la casa. Siempre vigilando el sofá.",
     dialogo: "¡Miau! Si quieres mi parte del código, repite mi secuencia en blanco y negro."
   },
@@ -20,7 +20,7 @@ const GATOS = {
     titulo: "SALA DE BABY CAT",
     fragmento: "L-20", // <-- Reemplazar por la parte 2 real
     spriteClass: "sprite-babycat",
-    foto: "https://na1kox-afk.github.io/assets/fotos/baby y pantalones2.jpg",
+    foto: "/assets/fotos/baby y pantalones2.png",
     fraseFoto: "Puro pelo esponjoso y travesuras naranjas.",
     dialogo: "¡Ayuda! Se cayeron todas las croquetas. ¡Atrápalas rápido!"
   },
@@ -31,7 +31,7 @@ const GATOS = {
     titulo: "SALA DE ALMA",
     fragmento: "26-M", // <-- Reemplazar por la parte 3 real
     spriteClass: "sprite-alma",
-    foto: "https://na1kox-afk.github.io/assets/fotos/Alma.jpg",
+    foto: "/assets/fotos/Alma.png",
     fraseFoto: "La sombra oficial de la casa (con lengüita incluida).",
     dialogo: "Apagué la luz... usa tu linterna para encontrarme en la oscuridad."
   },
@@ -42,7 +42,7 @@ const GATOS = {
     titulo: "SALA DE BALTI",
     fragmento: "ICHI", // <-- Reemplazar por la parte 4 real
     spriteClass: "sprite-balti",
-    foto: "https://na1kox-afk.github.io/assets/fotos/chanchibalti.jpg",
+    foto: "/assets/fotos/chanchibalti.png",
     fraseFoto: "La jefa calicó felpudita y guardiana final.",
     dialogo: "Última prueba: demuestra cuánto conoces a tus michis y a Brawl Stars."
   }
