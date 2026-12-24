@@ -686,10 +686,10 @@ function iniciarMinijuegoPantalones(container) {
     <div class="pantalones-game">
       <div id="simon-status" class="simon-status">PULSA EMPEZAR</div>
       <div class="simon-grid">
-        <button class="simon-pad" data-pad="0" disabled>🐾<br>BLANCO</button>
-        <button class="simon-pad" data-pad="1" disabled>🎩<br>NEGRO</button>
-        <button class="simon-pad" data-pad="2" disabled>🐟<br>GRIS</button>
-        <button class="simon-pad" data-pad="3" disabled>✨<br>PERLA</button>
+        <button class="simon-pad" data-pad="0" disabled><br>BLANCO</button>
+        <button class="simon-pad" data-pad="1" disabled><br>NEGRO</button>
+        <button class="simon-pad" data-pad="2" disabled><br>GRIS</button>
+        <button class="simon-pad" data-pad="3" disabled><br>PERLA</button>
       </div>
       <div id="simon-round" class="simon-round">Ronda: 0 / ${RONDA_OBJETIVO}</div>
       <button id="btn-simon-start" class="pixel-btn btn-gold">▶ EMPEZAR</button>
