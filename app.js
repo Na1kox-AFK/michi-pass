@@ -38,9 +38,9 @@ const GATOS = {
   balti: {
     id: "balti",
     slotIndex: 3,
-    nombre: "2026",
+    nombre: "Balti",
     titulo: "SALA DE BALTI",
-    fragmento: "ICHI", // <-- Reemplazar por la parte 4 real
+    fragmento: "2026", // <-- Reemplazar por la parte 4 real
     spriteClass: "sprite-balti",
     foto: "assets/fotos/chanchibalti.jpg",
     fraseFoto: "La jefa calicó felpudita y guardiana final.",
