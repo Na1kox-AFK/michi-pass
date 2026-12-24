@@ -9,7 +9,7 @@ const GATOS = {
     titulo: "SALA DE PANTALONES",
     fragmento: "BRAW", // <-- Reemplazar por la parte 1 real
     spriteClass: "sprite-pantalones",
-    foto: "assets/fotos/pantalones.jpg",
+    foto: "https://na1kox-afk.github.io/assets/fotos/pantalones.jpg",
     fraseFoto: "El más elegante de la casa. Siempre vigilando el sofá.",
     dialogo: "¡Miau! Si quieres mi parte del código, repite mi secuencia en blanco y negro."
   },
