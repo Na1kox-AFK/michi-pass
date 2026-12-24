@@ -632,7 +632,7 @@ body {
 /* Rutas de tus 4 sprite sheets */
 .sprite-pantalones, .mini-cat[data-cat="pantalones"] { background-image: url("./assets/sprites/pantalones.png"); }
 .sprite-babycat,    .mini-cat[data-cat="babycat"]    { background-image: url("./assets/sprites/babycat.png"); animation-delay: 0.7s; }
-.sprite-alma,       .mini-cat[data-cat="alma"]       { background-image: url("./assets/sprites/alma.png"); animation-delay: 1.3s; }
+.sprite-alma,       .mini-cat[data-cat="alma"]       { background-image: url("assets/sprites/alma.png"); animation-delay: 1.3s; }
 .sprite-balti,      .mini-cat[data-cat="balti"]      { background-image: url("./assets/sprites/balti.png"); animation-delay: 3.3s; }
 
 @keyframes parpadeo {
