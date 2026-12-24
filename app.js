@@ -7,7 +7,7 @@ const GATOS = {
     slotIndex: 0,
     nombre: "PANTALONES",
     titulo: "SALA DE PANTALONES",
-    fragmento: "BRAW", // <-- Reemplazar por la parte 1 real
+    fragmento: "VALE", // <-- Reemplazar por la parte 1 real
     spriteClass: "sprite-pantalones",
     foto: "./assets/fotos/pantalones.jpg",
     fraseFoto: "El más elegante de la casa. Siempre vigilando el sofá.",
@@ -18,7 +18,7 @@ const GATOS = {
     slotIndex: 1,
     nombre: "BABY CAT",
     titulo: "SALA DE BABY CAT",
-    fragmento: "L-20", // <-- Reemplazar por la parte 2 real
+    fragmento: "BRAW", // <-- Reemplazar por la parte 2 real
     spriteClass: "sprite-babycat",
     foto: "assets/fotos/baby y pantalones2.jpg",
     fraseFoto: "Puro pelo esponjoso y travesuras naranjas.",
@@ -29,7 +29,7 @@ const GATOS = {
     slotIndex: 2,
     nombre: "ALMA",
     titulo: "SALA DE ALMA",
-    fragmento: "26-M", // <-- Reemplazar por la parte 3 real
+    fragmento: "LPAS", // <-- Reemplazar por la parte 3 real
     spriteClass: "sprite-alma",
     foto: "assets/fotos/Alma.jpg",
     fraseFoto: "La sombra oficial de la casa (con lengüita incluida).",
@@ -38,7 +38,7 @@ const GATOS = {
   balti: {
     id: "balti",
     slotIndex: 3,
-    nombre: "BALTI",
+    nombre: "2026",
     titulo: "SALA DE BALTI",
     fragmento: "ICHI", // <-- Reemplazar por la parte 4 real
     spriteClass: "sprite-balti",
